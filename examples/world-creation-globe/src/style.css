@@ -741,3 +741,16 @@ progress::-moz-progress-bar {
     animation-iteration-count: 1 !important;
   }
 }
+
+.motion-options {
+  display: flex;
+  flex-wrap: wrap;
+}
+.motion-options button {
+  flex: 1 1 auto;
+  text-transform: capitalize;
+}
+.motion-options [aria-pressed="true"] {
+  color: white;
+  background: var(--accent-strong);
+}

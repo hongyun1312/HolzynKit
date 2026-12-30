@@ -16,6 +16,7 @@ export function useGlobeRuntime({
   host,
   canvas,
   fallback,
+  peopleMotion,
   level,
   steps,
   map,
@@ -54,6 +55,7 @@ export function useGlobeRuntime({
     try {
       scene.draw({
         target: level.value,
+        peopleMotion: peopleMotion.value,
         steps: steps.value,
         map: map.value,
         still,
@@ -138,7 +140,7 @@ export function useGlobeRuntime({
     })
   }
 
-  watch([level, steps, map, compact, backdrop, dark], schedule)
+  watch([level, steps, map, compact, backdrop, dark, peopleMotion], schedule)
 
   onMounted(async () => {
     const el = canvas.value

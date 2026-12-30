@@ -4,7 +4,7 @@
 
 ![WorldCreationGlobe in the interactive Vite example](../assets/world-creation-globe-demo.png)
 
-**Package:** [`@holzyn/world-creation-globe`](https://www.npmjs.com/package/@holzyn/world-creation-globe) · **Version:** 0.1.0 · **License:** Apache-2.0
+**Package:** [`@holzyn/world-creation-globe`](https://www.npmjs.com/package/@holzyn/world-creation-globe) · **Version:** 0.1.1 · **License:** Apache-2.0
 
 ## English
 
@@ -34,7 +34,7 @@ The default model, the `level`, `steps`, `compact`, `backdrop`, and `map` props,
 - **Local build:** Node.js 20.19 or newer and pnpm 11. The workspace pins `pnpm@11.28.5` and Vite 8.
 - **Browser:** A modern ES-module browser. WebGL 2 is optional; the documented static fallbacks take over when it is unavailable.
 
-Version 0.1.0 is published on npm as `@holzyn/world-creation-globe`. Install it with its peers:
+Install the published package with its peers. Check the registry for the latest published version.
 
 ```sh
 pnpm add vue@^3.5 three@^0.188 @holzyn/world-creation-globe
@@ -276,7 +276,21 @@ Open the URL Vite prints (normally `http://localhost:5173/`). The demo includes:
 
 The screenshot at the top of this document was captured from this example in production preview mode.
 
-### Verification and compatibility baseline
+### Character motion in 0.1.1
+
+Use `<WorldCreationGlobe :steps="['cast','characters','npcs','family']" people-motion="auto" />`. From level 2 the four steps add one, one, two and one villager respectively. Two pairs approach, greet and take turns speaking. The fifth explores the opposite bank. The example lets you isolate each action. The speech indicator is decorative and contains no text or audio.
+
+| `peopleMotion` | Behavior |
+| --- | --- |
+| `auto` (default) | Staggered 12-second routines |
+| `walk` | Follow short routes with opposing arm and leg swings |
+| `wave` | Raise a hand and wave |
+| `talk` | Face a partner, nod and alternate speech markers |
+| `still` | Stand still while the globe orbits |
+
+Reduced motion takes precedence. Custom maps and fallbacks keep their own content. The character batch is separate from terrain and clouds. Switching actions preserves the renderer, progress and static `globeBlocks()` API. Run `pnpm test` and `pnpm build` before packing.
+
+### Verification and compatibility baseline (0.1.0)
 
 The package and example were built and rendered on **2026-12-30**. The live npm `latest` dist-tags at that time were Vue **3.5.48** (Vue 3.6.0-rc.21 was a release candidate, not used), Three.js **0.188.0**, Vite **8.4.6**, and `@vitejs/plugin-vue` **6.1.2**. The peer ranges in [`package.json`](../../frontend/world-creation-globe/package.json) follow the supported lines `vue ^3.5.0` and `three ^0.188.0`.
 
@@ -288,7 +302,6 @@ Verification performed for this extraction:
 - The Vite production preview screenshot in [`docs/assets/world-creation-globe-demo.png`](../assets/world-creation-globe-demo.png) shows the rendered square voxel landscape.
 - The npm registry lists `latest` as `0.1.0`, the published tarball matches the preflight SHA-1 (`7d11c590405736dcb704c094b5faabe6be52a76d`), and installing the package from the registry resolved all 11 files and exposed the component, helper functions, types, and stylesheet.
 
-This initial extraction intentionally does **not** add a test-file suite. The checks above were run as temporary verification; no test files were added to the repository.
 
 Useful official references reviewed for this release:
 
@@ -342,7 +355,7 @@ The implementation was extracted from HolzynActor revision [`7793158ec`](https:/
 - **本地构建：** Node.js 20.19 或更高版本，pnpm 11。仓库锁定 `pnpm@11.28.5` 和 Vite 8。
 - **浏览器：** 支持 ES 模块的现代浏览器。WebGL 2 不是硬性要求；不可用时会使用下文所述的静态降级视图。
 
-0.1.0 版本已以 `@holzyn/world-creation-globe` 的包名发布到 npm。可按如下方式连同 peer dependencies 一起安装：
+使用以下命令安装 npm 已发布版本和 peer dependencies。发布状态以 npm 为准。
 
 ```sh
 pnpm add vue@^3.5 three@^0.188 @holzyn/world-creation-globe
@@ -584,7 +597,21 @@ pnpm dev
 
 本文档顶部的截图来自该示例的生产预览模式。
 
-### 验证与兼容性基线
+### 0.1.1 人物动作
+
+使用 `<WorldCreationGlobe :steps="['cast','characters','npcs','family']" people-motion="auto" />`。从第 2 级起，这四个步骤分别添加 1、1、2、1 名村民。两组同伴相向问候并轮流交谈，另一人在对岸散步。气泡只作示意，无文字或音频。示例页可切换各项动作。
+
+| `peopleMotion` | 行为 |
+| --- | --- |
+| `auto`（默认） | 以 12 秒为周期错开活动 |
+| `walk` | 在短路线上往返，手臂与双腿交替摆动 |
+| `wave` | 举手挥动 |
+| `talk` | 朝向同伴，点头并轮流显示气泡 |
+| `still` | 人物静止，地球仍可旋转 |
+
+系统减少动态效果优先。自定义地图与降级图保留原内容。人物、地形与云层独立更新。切换动作不重建渲染器，进度与 `globeBlocks()` 静态输出不变。打包前运行 `pnpm test` 和 `pnpm build`。
+
+### 验证与兼容性基线（0.1.0）
 
 组件包与示例已于 **2026-12-30** 构建并完成真实渲染检查。当时 npm 的 `latest` dist-tag 为：Vue **3.5.48**（Vue 3.6.0-rc.21 仍是候选版本，未采用）、Three.js **0.188.0**、Vite **8.4.6**、`@vitejs/plugin-vue` **6.1.2**。[`package.json`](../../frontend/world-creation-globe/package.json) 中的 peer 范围对应受支持版本线 `vue ^3.5.0` 与 `three ^0.188.0`。
 
@@ -596,7 +623,6 @@ pnpm dev
 - [`docs/assets/world-creation-globe-demo.png`](../assets/world-creation-globe-demo.png) 中的 Vite 生产预览截图展示了实际渲染的方形体素景观。
 - npm registry 的 `latest` 为 `0.1.0`，发布 tarball 的 SHA-1 与预检值一致（`7d11c590405736dcb704c094b5faabe6be52a76d`）；从 registry 安装后可解析全部 11 个文件，并正确导出组件、助手函数、类型与样式。
 
-本次初始提取按照范围决定**不添加测试文件套件**。以上检查均由临时验证脚本执行，仓库内没有新增测试文件。
 
 本次发布核对过的官方资料：
 

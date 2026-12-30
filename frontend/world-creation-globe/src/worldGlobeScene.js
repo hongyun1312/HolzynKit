@@ -6,6 +6,8 @@
 import {
   BoxGeometry,
   Color,
+  DynamicDrawUsage,
+  Vector3,
   DirectionalLight,
   HemisphereLight,
   InstancedMesh,
@@ -15,7 +17,8 @@ import {
   Scene,
   WebGLRenderer
 } from 'three'
-import { globeBlocks } from './worldGlobeModel.js'
+import { landscapeBlocks, villageRoutes } from './worldGlobeModel.js'
+import { createPeople } from '../../shared/voxelPeople.js'
 
 const smooth = (t) => t * t * (3 - 2 * t)
 const dust = Array.from({ length: 96 }, (_, i) => {
@@ -61,6 +64,8 @@ export function createGlobeScene(canvas, context, backdrop = false) {
 
   const geometry = new BoxGeometry()
   const material = new MeshLambertMaterial()
+  const people = createPeople({ Color, DynamicDrawUsage, Vector3, Matrix4, InstancedMesh }, scene, geometry, material, 5)
+  let routes = []
   const matrix = new Matrix4()
   const color = new Color()
   let mesh
@@ -95,7 +100,8 @@ export function createGlobeScene(canvas, context, backdrop = false) {
   let dirty = true
 
   function update(next, steps, map) {
-    const nextBlocks = map ?? globeBlocks(next, steps)
+    const nextBlocks = map ?? landscapeBlocks(next, steps)
+    routes = map == null ? villageRoutes(next, steps) : []
     const prev = new Set(blocks.map((b) => [b.x, b.y, b.z].join()))
     entering = new Set(nextBlocks.filter((b) => !prev.has([b.x, b.y, b.z].join())))
     blocks = nextBlocks
@@ -108,7 +114,7 @@ export function createGlobeScene(canvas, context, backdrop = false) {
     dirty = true
   }
 
-  function draw({ target, steps, map, still, compact, delta, night, backdrop: nextBackdrop }) {
+  function draw({ target, steps, map, still, compact, delta, night, backdrop: nextBackdrop = backdrop, peopleMotion = 'auto' }) {
     if (nextBackdrop !== backdropMode) {
       backdropMode = nextBackdrop
       const shadowSize = backdropMode ? 1024 : 512
@@ -126,8 +132,9 @@ export function createGlobeScene(canvas, context, backdrop = false) {
     } else if (gap > 0 && (level === 0 || age >= (level === 1 ? 1.1 : 0.44))) {
       update(level < 4 ? level + 1 : target, steps, map)
     }
+    if (still) delta = 0
     elapsed += delta
-    rotation += delta * (backdrop ? 0.061 : 0.195)
+    rotation += delta * (backdropMode ? 0.061 : 0.195)
     age = still ? 1 : age + delta
     const forming = map == null && level === 1 && age < 0.78
     const particles = map == null && level === 0
@@ -178,6 +185,7 @@ export function createGlobeScene(canvas, context, backdrop = false) {
       mesh.instanceMatrix.needsUpdate = true
       dirty = forming || age < 0.42
     }
+    people.draw(routes, elapsed, still ? 'still' : peopleMotion, rotation, Math.min(1, age / 0.42))
     mesh.rotation.y = rotation
     renderer.render(scene, camera)
   }
@@ -188,6 +196,7 @@ export function createGlobeScene(canvas, context, backdrop = false) {
       renderer.setSize(width, height, false)
     },
     dispose() {
+      people.dispose()
       key.shadow.dispose()
       mesh.dispose()
       geometry.dispose()

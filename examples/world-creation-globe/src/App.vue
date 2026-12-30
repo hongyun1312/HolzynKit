@@ -9,7 +9,8 @@ import '@holzyn/world-creation-globe/style.css'
 
 const mode = ref('progress')
 const level = ref(LANDSCAPE)
-const stepIndex = ref(0)
+const stepIndex = ref(7)
+const peopleMotion = ref('auto')
 const compact = ref(false)
 const theme = ref('auto')
 const simulateNoWebgl = ref(false)
@@ -108,7 +109,8 @@ function resetDemo() {
   simulateNoWebgl.value = false
   mode.value = 'progress'
   level.value = LANDSCAPE
-  stepIndex.value = 0
+  stepIndex.value = 7
+  peopleMotion.value = 'auto'
   compact.value = false
   theme.value = 'auto'
 }
@@ -167,6 +169,7 @@ onBeforeUnmount(() => {
           :key="componentKey"
           :level="level"
           :steps="steps"
+          :people-motion="peopleMotion"
           :compact="mode === 'progress' && compact"
           :backdrop="mode === 'backdrop'"
           :theme="theme"
@@ -249,6 +252,20 @@ onBeforeUnmount(() => {
           >
             {{ playLabel }}
           </button>
+        </section>
+
+        <section class="control-group" aria-labelledby="people-title">
+          <div class="group-heading">
+            <h2 id="people-title">Village life</h2>
+            <span>{{ reducedMotion ? 'Reduced motion' : 'Pixel characters' }}</span>
+          </div>
+          <div class="button-row motion-options">
+            <button v-for="action in ['auto','walk','talk','wave','still']" :key="action"
+              type="button" :disabled="reducedMotion" :aria-pressed="peopleMotion === action"
+              @click="peopleMotion = action; stepIndex = Math.max(7, stepIndex); level = LANDSCAPE; stopBuild()">
+              {{ action }}
+            </button>
+          </div>
         </section>
 
         <section class="control-group" aria-labelledby="steps-title">

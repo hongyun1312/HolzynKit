@@ -3,6 +3,8 @@
 
 import type { DefineComponent } from 'vue'
 
+export type PeopleMotion = 'auto' | 'walk' | 'talk' | 'wave' | 'still'
+
 export type GlobeTheme = 'light' | 'dark' | 'auto'
 
 export interface GlobeBlock {
@@ -41,6 +43,8 @@ export interface WorldCreationGlobeProps {
   steps?: readonly string[]
   /** Tighter presentation used while reviewing or adjusting a world. */
   compact?: boolean
+  /** Motion of step-enabled people. Reduced motion always takes priority. */
+  peopleMotion?: PeopleMotion
   /** Slow, theme-aware presentation intended for a background container. */
   backdrop?: boolean
   /** Immutable world-space blocks replacing the fixed model while non-null. */

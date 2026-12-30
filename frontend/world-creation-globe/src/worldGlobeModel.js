@@ -214,6 +214,11 @@ function terrain(box, level) {
  * @returns {Array<{x:number,y:number,z:number,w:number,h:number,d:number,color:number,wind?:1}>}
  */
 export function globeBlocks(level = LANDSCAPE, steps = []) {
+  return landscapeBlocks(level, steps, true)
+}
+
+// Keep the public static snapshot unchanged. Animated people use a separate mesh.
+export function landscapeBlocks(level, steps, includePeople = false) {
   level = Math.max(0, Math.min(LANDSCAPE, Math.round(Number(level) || 0)))
   const blocks = []
   const add = (x, y, z, w, h, d, color) => blocks.push({ x, y, z, w, h, d, color })
@@ -364,6 +369,7 @@ export function globeBlocks(level = LANDSCAPE, steps = []) {
   }
 
   const person = (x, z, color) => {
+    if (!includePeople) return
     for (const side of [-1, 1]) {
       box(x + side * 0.15, 8.36, z, 0.23, 0.7, 0.39, 0x293f60)
       box(x + side * 0.42, 8.89, z, 0.14, 0.54, 0.21, color)
@@ -423,4 +429,22 @@ export function globeBlocks(level = LANDSCAPE, steps = []) {
   if (done.has('world_time')) cloud(-Math.PI / 2, 6, 1)
   if (done.has('knowledge')) cloud(Math.PI / 2, 5.2, 0.78)
   return blocks
+}
+
+// The paths stay on the two grassy banks and clear of bridge rails and houses.
+export function villageRoutes(level, steps) {
+  if (level < 2) return []
+  const routes = []
+  function route(step, start, end, color, hair, pair, turn, offset) {
+    if (!steps.includes(step)) return
+    const point = p => p.map(n => n * 0.91)
+    routes.push({ start: point(start), end: point(end), color, hair, pair, turn, offset,
+      y: villageHeight, size: 0.91 })
+  }
+  route('cast', [1.61, 2.75], [1.61, 3.55], 0xff9624, 0x7b432f, 1, 0, 0)
+  route('characters', [1.61, 5.54], [1.61, 4.92], 0xce445e, 0x332d46, 1, 1, 0)
+  route('npcs', [2.63, -0.34], [3.83, -0.34], 0x525acf, 0x463558, 2, 0, 4)
+  route('npcs', [2.63, 1.02], [3.83, 1.02], 0xfab632, 0x944833, 2, 1, 4)
+  route('family', [-5.75, 0.42], [-3.59, 0.42], 0x963b83, 0xcb613f, 0, 0, 8)
+  return routes
 }

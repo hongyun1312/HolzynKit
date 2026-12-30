@@ -1,6 +1,6 @@
 {
   "name": "@holzyn/world-creation-globe",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A reusable, theme-aware square voxel globe for Vue interfaces and world-creation progress.",
   "license": "Apache-2.0",
   "author": "HONGYUN and contributors",

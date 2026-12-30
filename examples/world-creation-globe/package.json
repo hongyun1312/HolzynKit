@@ -1,6 +1,6 @@
 {
   "name": "@holzyn/world-creation-globe-example",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Runnable Vite demo for the HolzynKit WorldCreationGlobe package.",
   "license": "Apache-2.0",

@@ -79,6 +79,11 @@ const props = defineProps({
   steps: { type: Array, default: () => [] },
   /** A tighter presentation used while reviewing or adjusting a world. */
   compact: Boolean,
+  peopleMotion: {
+    type: String,
+    default: 'auto',
+    validator: value => ['auto', 'walk', 'talk', 'wave', 'still'].includes(value)
+  },
   /** A slow, theme-aware presentation intended for a background container. */
   backdrop: Boolean,
   /** Immutable world-space blocks that replace the fixed model while non-null. */
@@ -134,6 +139,7 @@ const { transitionLayout } = useGlobeRuntime({
   host,
   canvas,
   fallback,
+  peopleMotion: computed(() => props.peopleMotion),
   level: normalizedLevel,
   steps: normalizedSteps,
   map: normalizedMap,
