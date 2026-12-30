@@ -25,11 +25,12 @@ HolzynKit 本身不是世界模拟引擎，也不是游戏。特定世界的业�
 
 ### 已包含组件
 
-仓库已包含首个组件包，并已以 `@holzyn/world-creation-globe` 的包名[发布到 npm](https://www.npmjs.com/package/@holzyn/world-creation-globe)：
+像素地球已[发布到 npm](https://www.npmjs.com/package/@holzyn/world-creation-globe)。像素房屋目前提供本地预览。
 
 | 组件 | 文档 | 示例 | 源码 |
 | --- | --- | --- | --- |
 | WorldCreationGlobe | [English 与简体中文](docs/components/WorldCreationGlobe.md) | [交互式 Vite 演示](examples/world-creation-globe/src/App.vue) | [组件包](frontend/world-creation-globe/README.md) |
+| WorldCreationHouse | [English 与简体中文](docs/components/WorldCreationHouse.md) | [交互式 Vite 演示](examples/world-creation-house/src/App.vue) | [组件包](frontend/world-creation-house/README.md) |
 
 ## 设计原则
 
@@ -75,7 +76,7 @@ pnpm install
 pnpm dev
 ```
 
-使用 `pnpm build` 同时构建组件包与示例。
+使用 `pnpm dev:house` 预览 WorldCreationHouse，`pnpm test` 测试两个模型，`pnpm build` 构建两个组件包与示例。
 
 各组件将分别提供运行要求、集成说明、使用示例及兼容性信息。
 

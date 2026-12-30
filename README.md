@@ -25,11 +25,12 @@ HolzynKit is not a world simulation engine or a game. World-specific business lo
 
 ### Components
 
-The first component package is included in this repository and [published on npm](https://www.npmjs.com/package/@holzyn/world-creation-globe) as `@holzyn/world-creation-globe`:
+The globe is [available on npm](https://www.npmjs.com/package/@holzyn/world-creation-globe). The house is available for local review.
 
 | Component | Documentation | Example | Source |
 | --- | --- | --- | --- |
 | WorldCreationGlobe | [English and 简体中文](docs/components/WorldCreationGlobe.md) | [Interactive Vite demo](examples/world-creation-globe/src/App.vue) | [Package](frontend/world-creation-globe/README.md) |
+| WorldCreationHouse | [English and 简体中文](docs/components/WorldCreationHouse.md) | [Interactive Vite demo](examples/world-creation-house/src/App.vue) | [Package](frontend/world-creation-house/README.md) |
 
 ## Design principles
 
@@ -75,7 +76,7 @@ pnpm install
 pnpm dev
 ```
 
-Use `pnpm build` to build the package and its example.
+Use `pnpm dev:house` to preview WorldCreationHouse. Run `pnpm test` to check both models and `pnpm build` to build both packages and examples.
 
 Each component will provide its own requirements, integration instructions, usage examples, and compatibility information.
 

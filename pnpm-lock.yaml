@@ -27,7 +27,41 @@ importers:
         specifier: ^8.4.6
         version: 8.4.6
 
+  examples/world-creation-house:
+    dependencies:
+      '@holzyn/world-creation-house':
+        specifier: workspace:*
+        version: link:../../frontend/world-creation-house
+      three:
+        specifier: ^0.188.0
+        version: 0.188.0
+      vue:
+        specifier: ^3.5.48
+        version: 3.5.48
+    devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: ^6.1.2
+        version: 6.1.2(vite@8.4.6)(vue@3.5.48)
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6
+
   frontend/world-creation-globe:
+    devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: ^6.1.2
+        version: 6.1.2(vite@8.4.6)(vue@3.5.48)
+      three:
+        specifier: ^0.188.0
+        version: 0.188.0
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6
+      vue:
+        specifier: ^3.5.48
+        version: 3.5.48
+
+  frontend/world-creation-house:
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: ^6.1.2

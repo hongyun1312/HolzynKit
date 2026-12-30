@@ -11,10 +11,14 @@
   },
   "scripts": {
     "dev": "pnpm run build:globe && pnpm --filter @holzyn/world-creation-globe-example dev",
-    "build": "pnpm run build:globe && pnpm run build:example",
+    "build": "pnpm run build:globe && pnpm run build:house && pnpm run build:example && pnpm run build:house-example",
     "test": "node --test frontend/*/test/*.test.js",
     "build:globe": "pnpm --filter @holzyn/world-creation-globe build",
     "build:example": "pnpm --filter @holzyn/world-creation-globe-example build",
-    "preview": "pnpm run build && pnpm --filter @holzyn/world-creation-globe-example preview"
+    "preview": "pnpm run build && pnpm --filter @holzyn/world-creation-globe-example preview",
+    "dev:house": "pnpm run build:house && pnpm --filter @holzyn/world-creation-house-example dev",
+    "build:house": "pnpm --filter @holzyn/world-creation-house build",
+    "build:house-example": "pnpm --filter @holzyn/world-creation-house-example build",
+    "preview:house": "pnpm run build:house && pnpm run build:house-example && pnpm --filter @holzyn/world-creation-house-example preview"
   }
 }
