@@ -1,0 +1,19 @@
+# Subject: <type>(<scope>): <English imperative summary, max 72 characters>
+#
+# Added:
+# - New component, package, document, or example
+#
+# Updated:
+# - Changed component, package, document, or tooling
+#
+# Fixed:
+# - Corrected behavior or error
+#
+# Removed:
+# - Removed component, package, document, or tooling
+#
+# Optional footer after a blank line:
+# BREAKING CHANGE: Describe the incompatible change.
+#
+# Use English only. See CONTRIBUTING.md for the full convention.
+# Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert

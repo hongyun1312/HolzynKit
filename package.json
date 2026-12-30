@@ -1,0 +1,18 @@
+{
+  "name": "holzynkit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Workspace for the reusable HolzynKit packages and runnable examples.",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "pnpm run build:globe && pnpm --filter @holzyn/world-creation-globe-example dev",
+    "build": "pnpm run build:globe && pnpm run build:example",
+    "build:globe": "pnpm --filter @holzyn/world-creation-globe build",
+    "build:example": "pnpm --filter @holzyn/world-creation-globe-example build",
+    "preview": "pnpm run build && pnpm --filter @holzyn/world-creation-globe-example preview"
+  }
+}

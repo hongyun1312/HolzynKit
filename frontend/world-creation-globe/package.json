@@ -1,0 +1,67 @@
+{
+  "name": "@holzyn/world-creation-globe",
+  "version": "0.1.0",
+  "description": "A reusable, theme-aware square voxel globe for Vue interfaces and world-creation progress.",
+  "license": "Apache-2.0",
+  "author": "HONGYUN and contributors",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hongyun1312/HolzynKit.git",
+    "directory": "frontend/world-creation-globe"
+  },
+  "homepage": "https://github.com/hongyun1312/HolzynKit/blob/main/docs/components/WorldCreationGlobe.md",
+  "bugs": {
+    "url": "https://github.com/hongyun1312/HolzynKit/issues"
+  },
+  "keywords": [
+    "holzyn",
+    "vue",
+    "three.js",
+    "webgl",
+    "voxel",
+    "globe",
+    "progress"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "vite build",
+    "prepack": "vite build"
+  },
+  "peerDependencies": {
+    "three": "^0.188.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "three": "^0.188.0",
+    "vite": "^8.4.6",
+    "vue": "^3.5.48"
+  }
+}
