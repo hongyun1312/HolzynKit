@@ -25,7 +25,7 @@ HolzynKit 本身不是世界模拟引擎，也不是游戏。特定世界的业�
 
 ### 已包含组件
 
-像素地球已[发布到 npm](https://www.npmjs.com/package/@holzyn/world-creation-globe)。像素房屋目前提供本地预览。
+两个组件均已发布到 npm：[`@holzyn/world-creation-globe`](https://www.npmjs.com/package/@holzyn/world-creation-globe) 与 [`@holzyn/world-creation-house`](https://www.npmjs.com/package/@holzyn/world-creation-house)。
 
 | 组件 | 文档 | 示例 | 源码 |
 | --- | --- | --- | --- |

@@ -25,7 +25,7 @@ HolzynKit is not a world simulation engine or a game. World-specific business lo
 
 ### Components
 
-The globe is [available on npm](https://www.npmjs.com/package/@holzyn/world-creation-globe). The house is available for local review.
+Both components are available on npm: [`@holzyn/world-creation-globe`](https://www.npmjs.com/package/@holzyn/world-creation-globe) and [`@holzyn/world-creation-house`](https://www.npmjs.com/package/@holzyn/world-creation-house).
 
 | Component | Documentation | Example | Source |
 | --- | --- | --- | --- |

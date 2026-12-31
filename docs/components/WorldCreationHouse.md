@@ -4,13 +4,30 @@
 
 ![Three bedrooms, central hallway, living and dining space, kitchen and bath](../assets/world-creation-house-demo.png)
 
+**Package:** [`@holzyn/world-creation-house`](https://www.npmjs.com/package/@holzyn/world-creation-house) · **Version:** 0.1.0 · **License:** Apache-2.0
+
 ## English
 
 `@holzyn/world-creation-house` 0.1.0 is a Vue 3 loading illustration under Apache-2.0. The model uses a fixed three-bedroom layout. The angled camera moves gently to reveal the rooms. Three residents share the globe's walking, greeting and conversation animation.
 
-### Local review
+### Requirements and installation
 
-With Node.js 20.19+ and pnpm 11, run the following from the workspace root.
+- **Runtime peers:** Vue `^3.5.0` and Three.js `^0.188.0`.
+- **Local build:** Node.js 20.19 or newer and pnpm 11.
+
+Install the published package with its peers:
+
+```sh
+pnpm add vue@^3.5 three@^0.188 @holzyn/world-creation-house
+```
+
+The default and named exports are the same component. Import the stylesheet once:
+
+```js
+import '@holzyn/world-creation-house/style.css'
+```
+
+To review the demo from this repository, run the following from the workspace root. Open the demo on port 5177. Select **Replay build** to start with an empty shell. The seven milestone buttons can rewind the model. Try all three palettes, switch to **Backdrop**, and enable **Simulate WebGL unavailable** to test the alternate renderer.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -18,11 +35,7 @@ pnpm test
 pnpm dev:house
 ```
 
-Open the demo on port 5177. Select **Replay build** to start with an empty shell. The seven milestone buttons can rewind the model. Try all three palettes, switch to **Backdrop**, and enable **Simulate WebGL unavailable** to test the alternate renderer.
-
 ### Using the package
-
-The package is prepared for local review. Run `npm pack` in `frontend/world-creation-house` and install the resulting archive in a Vue project with `vue@^3.5.0` and `three@^0.188.0`. The default and named exports are the same component. Import the stylesheet once.
 
 ```vue
 <script setup>
@@ -79,11 +92,30 @@ The renderer is loaded after mounting. Reduced motion skips the build animation 
 
 `@holzyn/world-creation-house` 0.1.0 是基于 Vue 3 和 Three.js 的三室一厅 3D 像素剖面屋，采用 Apache-2.0 许可。模型、配色和住户路线全部在组件内生成。它与像素地球共享人物动画，独立安装时无需安装地球组件。
 
-### 本地检查与接入
+### 环境与安装
 
-在仓库根目录运行 `pnpm install --frozen-lockfile`、`pnpm test` 和 `pnpm dev:house`。示例默认使用 5177 端口。点击 **Replay build** 观察七层搭建，选择不同阶段检查回退和重建，切换三套配色与人物动作。**Backdrop** 可检查背景模式和主题，**Simulate WebGL unavailable** 可验证降级效果。
+- **运行时依赖：** Vue `^3.5.0` 与 Three.js `^0.188.0`。
+- **本地构建：** Node.js 20.19 或更高版本与 pnpm 11。
 
-当前提供本地审阅包。在 `frontend/world-creation-house` 执行 `npm pack`，将生成的压缩包安装到已有 `vue@^3.5.0` 和 `three@^0.188.0` 的项目中。默认导出与具名导出等价。样式需单独引入，示例见上方 Vue 代码。
+使用以下命令安装已发布的组件及依赖：
+
+```sh
+pnpm add vue@^3.5 three@^0.188 @holzyn/world-creation-house
+```
+
+默认导出与具名导出等价。样式需单独引入一次：
+
+```js
+import '@holzyn/world-creation-house/style.css'
+```
+
+如需从本仓库查看演示，在根目录运行以下命令。示例默认使用 5177 端口。点击 **Replay build** 观察七层搭建，选择不同阶段检查回退和重建，切换三套配色与人物动作。**Backdrop** 可检查背景模式和主题，**Simulate WebGL unavailable** 可验证降级效果。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm test
+pnpm dev:house
+```
 
 ### 参数和动画
 
